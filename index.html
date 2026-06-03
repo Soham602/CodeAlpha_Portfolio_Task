@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethereal Studio - Personal Portfolio</title>
+    <style>
+        /* --- Design Tokens & Variables --- */
+        :root {
+            --bg-primary: #fdf5f4;     
+            --bg-surface: #f9ecea;     
+            --bg-card: #ffffff;        
+            --text-primary: #2b2322;   
+            --text-secondary: #706260; 
+            --accent: #d28c83;         
+            --border-color: #f1dbd8;   
+            --backdrop: rgba(253, 245, 244, 0.98);
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* --- Sticky Navigation Bar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 0.2rem 0;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+
+        /* --- Hero Header with Aesthetic Background --- */
+        header {
+            text-align: center;
+            padding: 10rem 1rem 8rem 1rem;
+            background: linear-gradient(
+                to bottom, 
+                rgba(253, 245, 244, 0.82), 
+                rgba(253, 245, 244, 0.94)
+            ), 
+            url('https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.8rem;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--text-primary);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* --- Global Section Layouts --- */
+        section {
+            padding: 6rem 5% 4rem 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+            margin: 0.7rem auto 0 auto;
+        }
+
+        /* --- About Section --- */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(210, 140, 131, 0.1);
+        }
+
+        /* --- Skills Section --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px rgba(210, 140, 131, 0.08);
+        }
+
+        .skill-card .icon-placeholder {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .skill-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- Projects Filtering Interface --- */
+        .controls-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 0.8rem 1.4rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            outline: none;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            text-align: center;
+        }
+
+        .search-bar:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(210, 140, 131, 0.1);
+        }
+
+        .tabs-wrapper {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.6rem 1.4rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -0.2rem;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        /* --- Projects Grid Layout --- */
+        .gallery-grid {
+            column-count: 3;
+            column-gap: 1.5rem;
+            min-height: 200px;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            position: relative;
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(210, 140, 131, 0.04);
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gallery-item.hide {
+            display: none;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.04);
+        }
+
+        .item-info {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(43, 35, 34, 0.9) 0%, transparent 80%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .item-info {
+            opacity: 1;
+        }
+
+        .item-info h3 {
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .item-info span {
+            color: #f1dbd8;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.2rem;
+        }
+
+        /* --- Contact Form Framework --- */
+        .contact-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(210, 140, 131, 0.04);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            background-color: var(--bg-primary);
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            background-color: #fff;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--text-primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 4rem 1rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Configurations --- */
+        @media (max-width: 900px) {
+            .gallery-grid { column-count: 2; }
+            .about-container { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+            header h1 { font-size: 2.8rem; }
+        }
+        @media (max-width: 600px) {
+            .gallery-grid { column-count: 1; }
+            .nav-links { display: none; } /* Mobile performance shortcut */
+            .contact-wrapper { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Ethereal.Studio</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-item active">Home</a></li>
+            <li><a href="#about" class="nav-item">About</a></li>
+            <li><a href="#skills" class="nav-item">Skills</a></li>
+            <li><a href="#projects" class="nav-item">Projects</a></li>
+            <li><a href="#contact" class="nav-item">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <h1>Natural Harmony</h1>
+        <p>A curated portfolio blending elegant design layouts, architectural geometry, and clean front-end engineering frameworks.</p>
+        <a href="#projects" class="btn-primary">View Portfolio</a>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-container">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Profile Portfolio Asset" class="about-img">
+            <div>
+                <h3>Hi, I'm a Creative Developer</h3>
+                <p style="margin: 1rem 0 1.5rem 0; color: var(--text-secondary); text-align: left;">I specialize in building visually stunning digital spaces that blend clean code interfaces with editorial graphic layout patterns. Passionate about minimalism, semantic web design, and fast structural responsiveness.</p>
+                <button class="btn-primary" id="downloadResume">Download Resume</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Core Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <span class="icon-placeholder">✨</span>
+                <h3>Front-End Architecture</h3>
+                <p>HTML5 semantic structure, CSS3 custom variables, modern reactive ES6 JavaScript.</p>
+            </div>
+            <div class="skill-card">
+                <span class="icon-placeholder">🎨</span>
+                <h3>UI/UX Layout</h3>
+                <p>Component prototyping inside Figma, structural asset layout systems, design systems.</p>
+            </div>
+            <div class="skill-card">
+                <span class="icon-placeholder">⚡</span>
+                <h3>Performance Flow</h3>
+                <p>Fluid masonry layouts, media asset delivery pipelines, responsive mobile configurations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Featured Work</h2>
+        
+        <div class="controls-container">
+            <div class="search-wrapper">
+                <input type="text" class="search-bar" id="searchBar" placeholder="Filter projects by keywords...">
+            </div>
+            <div class="tabs-wrapper" id="tabsGroup">
+                <button class="tab-btn active" data-filter="all">All Archive</button>
+                <button class="tab-btn" data-filter="nature">Nature Architecture</button>
+                <button class="tab-btn" data-filter="urban">Urban Structures</button>
+            </div>
+        </div>
+
+        <div class="gallery-grid" id="projectGrid">
+            <div class="gallery-item" data-category="nature" data-tags="swan bird lake water white wildlife photography">
+                <img src="https://images.unsplash.com/photo-1511823794984-b87716139b88?auto=format&fit=crop&w=600&q=80" alt="Misty Swan Project">
+                <div class="item-info">
+                    <h3>Graceful Specimen</h3>
+                    <span>Nature Interface Concept</span>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="urban" data-tags="concrete brutalist space geometry minimal architecture modern">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Brutalist Structure Project">
+                <div class="item-info">
+                    <h3>Brutalist Monolith</h3>
+                    <span>Architectural Lookbook</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="urban" data-tags="glass lines refraction frame skyscraper building design shadow">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Glass Tower Structure Project">
+                <div class="item-info">
+                    <h3>Refraction Form</h3>
+                    <span>Corporate Portal UX</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="nature" data-tags="forest trees mist green woods dark path landscape">
+                <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=600&q=80" alt="Canopy Project">
+                <div class="item-info">
+                    <h3>Silent Woodlands</h3>
+                    <span>Art Asset Deployment</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-wrapper">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="clientName">Your Name</label>
+                    <input type="text" id="clientName" class="form-control" placeholder="Jane Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientEmail">Email Address</label>
+                    <input type="email" id="clientEmail" class="form-control" placeholder="jane@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientMessage">Message</label>
+                    <textarea id="clientMessage" class="form-control" rows="5" placeholder="Let's build something exceptional together..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ethereal Studio. Built completely active with verified JavaScript control blocks.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Dynamic Search & Category Multi-Filtering Engine ---
+            const searchBar = document.getElementById('searchBar');
+            const tabGroup = document.getElementById('tabsGroup');
+            const tabButtons = tabGroup.querySelectorAll('.tab-btn');
+            const projectGrid = document.getElementById('projectGrid');
+            const projectItems = projectGrid.querySelectorAll('.gallery-item');
+
+            let targetFilterClass = 'all';
+            let liveSearchQuery = '';
+
+            function executeStructuralFilterPipeline() {
+                projectItems.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    const itemTags = item.getAttribute('data-tags').toLowerCase();
+                    
+                    const tabMatch = (targetFilterClass === 'all' || itemCategory === targetFilterClass);
+                    const searchMatch = itemTags.includes(liveSearchQuery);
+
+                    if (tabMatch && searchMatch) {
+                        item.classList.remove('hide');
+                    } else {
+                        item.classList.add('hide');
+                    }
+                });
+            }
+
+            tabGroup.addEventListener('click', (e) => {
+                const clickedTab = e.target.closest('.tab-btn');
+                if (!clickedTab) return;
+
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                clickedTab.classList.add('active');
+                
+                targetFilterClass = clickedTab.getAttribute('data-filter');
+                executeStructuralFilterPipeline();
+            });
+
+            searchBar.addEventListener('input', (e) => {
+                liveSearchQuery = e.target.value.toLowerCase().trim();
+                executeStructuralFilterPipeline();
+            });
+
+
+            // --- 2. Live Scroll Window Navigation Link Highlighting ---
+            const sections = document.querySelectorAll('section, header');
+            const navItems = document.querySelectorAll('.nav-item');
+
+            window.addEventListener('scroll', () => {
+                let currentActiveId = '';
+                const scrollPositionThreshold = window.scrollY + 150;
+
+                sections.forEach(sec => {
+                    const secTop = sec.offsetTop;
+                    const secHeight = sec.offsetHeight;
+                    if (scrollPositionThreshold >= secTop && scrollPositionThreshold < secTop + secHeight) {
+                        currentActiveId = sec.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href') === `#${currentActiveId}`) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+
+            // --- 3. Production Contact Submission & Form Validation Engine ---
+            const contactForm = document.getElementById('contactForm');
+            
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const nameVal = document.getElementById('clientName').value.trim();
+                const emailVal = document.getElementById('clientEmail').value.trim();
+                const messageVal = document.getElementById('clientMessage').value.trim();
+
+                if (!nameVal || !emailVal || !messageVal) {
+                    alert('⚠️ Verification Error: Please complete all data fields.');
+                    return;
+                }
+
+                // Simulating an enterprise API submission loop
+                alert(`✉️ Success, ${nameVal}!\nYour validation pipeline passed perfectly. Your transmission copy was broadcast to the network successfully.`);
+                contactForm.reset();
+            });
+
+
+            // --- 4. Resume Asset Download Mock Injection ---
+            const downloadBtn = document.getElementById('downloadResume');
+            downloadBtn.addEventListener('click', () => {
+                alert('📄 Initializing high-speed architecture download sequence for: "Creative_Developer_Resume.pdf"');
+            });
+        });
+    </script>
+</body>
+</html>
